@@ -1,3 +1,34 @@
+# ShipFast Logistics | Week 2 solution
+
+Use Python 3.11+ and copy the original course data into `data/` before running.
+The submission excludes raw data, generated reports and local environments.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe mock_api/server.py
+```
+
+In a second PowerShell window, run the pipeline from the same folder.
+
+```powershell
+.\.venv\Scripts\python.exe -m shipfast.main --data data --out out --api-url http://127.0.0.1:8000 --api-key dev-key
+```
+
+For the optional database load, start the provided PostgreSQL instance with
+`docker compose up -d` and append `--dsn postgresql://shipfast:shipfast@localhost:5433/shipfast`
+to the pipeline command. Repeated loads only replace older records.
+
+## How the pipeline works
+
+1. Keep the last row at the maximum update time for each trimmed ID. Validate only that version.
+2. Read events in file order and keep the first valid occurrence of each event ID.
+3. Match the earliest delivery at or after creation. Cancelled shipments have no delivery.
+4. Divide local amounts by currency units per USD. Round after summing by carrier.
+5. Write four CSV files and a JSON summary. The public dataset integration test runs its own local API.
+
+---
 # Week 2 — Python for Data Engineering · ShipFast Logistics
 
 **Deadline: Sunday 20 December 2026, 23:59 (Tashkent time).** Submit on Datacademy.uz.
@@ -109,3 +140,4 @@ are in TASKS.md).
 - Libraries: the standard library, plus pandas, requests and psycopg (already in `requirements.txt`).
 - AI tools are allowed for learning and help. You must be able to explain every line in the defense.
 - Questions: ask in the discussion group. Answers are shared with everyone.
+
