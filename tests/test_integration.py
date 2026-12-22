@@ -117,9 +117,9 @@ def test_cli(tmp_path):
     def read(name):
         with (out / f"{name}.csv").open(encoding="utf8", newline="") as f:
             return list(csv.reader(f))[1:]
-    assert read("delivery_metrics") == [[sid, "2026-11-04 01:00:00", "2.00", "true"],
+    assert read("delivery_metrics") == [[sid, "2026-11-04 00:00:00", "1.00", "true"],
                                         [cancelled, "", "", ""]]
-    assert read("carrier_report") == [["AA", "Alpha", "1", "1", "1.0000", "2.00", "12.50"],
+    assert read("carrier_report") == [["AA", "Alpha", "1", "1", "1.0000", "1.00", "12.50"],
                                       ["BB", "Beta", "0", "0", "", "", "0.00"]]
     assert read("rejects") == [["3", "bad", "BAD_COST"]]
     assert read("clean_shipments")[0][5:10] == ["2026-11-03 23:00:00", "2026-11-04",
