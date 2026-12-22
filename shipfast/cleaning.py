@@ -29,7 +29,7 @@ def clean_shipments(raw: pd.DataFrame, carriers: list[dict], cities: dict) -> tu
     """T4. Returns (clean, rejects). See TASKS.md for the exact rules, columns and order."""
     rows, errors = _clean_rows(raw.itertuples(index=False), carriers, cities)
     clean = pd.DataFrame(rows, columns=CLEAN_COLUMNS, dtype=object)
-    clean["weight_kg"] = clean["weight_kg"].astype(float)
+
     rejects = pd.DataFrame(errors, columns=["row", "shipment_id", "reason"])
     return clean, rejects
 
