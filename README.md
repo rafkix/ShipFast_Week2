@@ -1,3 +1,5 @@
+[GitHub repository](https://github.com/rafkix/ShipFast_Week2)
+
 # ShipFast Logistics | Week 2 solution
 
 Use Python 3.11+ and copy the original course data into `data/` before running.
